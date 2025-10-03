@@ -1,0 +1,173 @@
+.main {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1rem;
+  margin: 0 auto;
+  background: var(--background);
+}
+.intro {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  align-items: center;
+  justify-content: start;
+  margin: 1.5rem auto;
+}
+.title {
+  width: 100%;
+  margin: 2rem auto;
+  font-size: 1.5rem;
+  text-align: center;
+}
+.author {
+  font-weight: bold;
+  background: linear-gradient(270deg, #0f2d60, #2a5298, #ffffff);
+  background-size: 600% 600%;
+  animation: gradientMove 8s ease infinite;
+
+  /* Rendre le texte transparent et afficher le gradient à la place */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+.buttonsContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1.5rem auto;
+  gap: 40px;
+}
+.button {
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  color: var(--foreground);
+  font-weight: bold;
+  text-decoration: none;
+  border: 1px solid transparent;
+  text-align: center;
+  width: 80%;
+}
+
+.pythonButton {
+  background-color: #3776ab;
+}
+.pythonButton:hover {
+  background-color: transparent;
+  border: 1px solid #3776ab;
+}
+
+.githubButton {
+  background-color: #0070f3;
+  padding: 0.8rem 1.5rem;
+}
+.githubButton:hover {
+  background-color: transparent;
+  border: 1px solid #0070f3;
+}
+
+.nodeButton {
+  background-color: #3c873a;
+}
+.nodeButton:hover {
+  background-color: transparent;
+  border: 1px solid #3c873a;
+}
+.featuresSection {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  max-width: 600px;
+  margin: 1rem auto;
+}
+.sectionTitle {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+}
+.featuresList {
+  display: flex;
+  flex-direction: column;
+  list-style-type: none;
+  gap: 20px;
+}
+
+.footer {
+  margin: 1rem auto 1rem auto;
+  font-size: 0.9rem;
+  color: #666;
+}
+.footer a {
+  text-decoration: none;
+  color: var(--foreground);
+}
+.footer a:hover {
+  color: #666;
+}
+
+/* .gettingStarted {
+  text-align: left;
+  max-width: 600px;
+  margin: 2rem auto;
+} */
+
+@media (min-width: 1250px) {
+  .main {
+    border: 1px solid var(--foreground);
+    box-shadow: 0 0 10px var(--foreground);
+    border-radius: 20px;
+    width: 80%;
+    padding: 2rem 2rem 0 2rem;
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    width: 80%;
+    align-items: center;
+    justify-content: start;
+    margin: 1.5rem auto;
+  }
+
+  .title {
+    font-size: 3rem;
+  }
+
+  .buttonsContainer {
+    flex-direction: row;
+    width: 80%;
+  }
+
+  .featuresSection {
+    margin: 2rem auto;
+  }
+  .sectionTitle {
+    font-size: 2rem;
+  }
+  .featuresList {
+    gap: 10px;
+  }
+  .footer {
+    margin: 2rem auto 1rem auto;
+    font-size: 0.9rem;
+    color: #666;
+  }
+}
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}

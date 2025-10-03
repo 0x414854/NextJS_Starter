@@ -1,0 +1,77 @@
+import styles from "@/styles/page/page.module.css";
+
+export default function Home() {
+  return (
+    <main className={styles.main}>
+      <div className={styles.intro}>
+        <h1 className={styles.title}>
+          🚀 Next.js Starter by <span className={styles.author}>0x414854</span>
+        </h1>
+        <p className={styles.description}>
+          A <strong>modern Next.js boilerplate</strong> designed to speed up
+          application development. Perfect for developers who want to get started
+          quickly with a <em>clear structure</em>, <em>built-in i18n</em>, and
+          best practices ready to use.
+        </p>
+      </div>
+
+      <div className={styles.buttonsContainer}>
+        <a
+          href="https://github.com/0x414854/ton-repo/tree/python"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${styles.button} ${styles.pythonButton}`}
+        >
+          🐍 See Python version
+        </a>
+        <a
+          href="https://github.com/0x414854/ton-repo"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${styles.button} ${styles.githubButton}`}
+        >
+          ⭐ View project on GitHub
+        </a>
+        <a
+          href="https://github.com/0x414854/ton-repo/tree/node"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${styles.button} ${styles.nodeButton}`}
+        >
+          🟢 See Node.js version
+        </a>
+      </div>
+
+      <section className={styles.featuresSection}>
+        <h2 className={styles.sectionTitle}>✨ Features</h2>
+        <ul className={styles.featuresList}>
+          <li>
+            📂 Ready organization with <code>styles/</code> and{" "}
+            <code>components/</code>
+          </li>
+          <li>
+            🌍 <strong>Multilingual (i18n)</strong> support via Next-Intl
+          </li>
+          <li>
+            ⚡ Optimized Next.js configurations (middleware, routing, etc.)
+          </li>
+          <li>
+            📦 Useful packages already installed (Resend, Vercel Analytics...)
+          </li>
+          <li>🔧 Easy to customize and extend</li>
+        </ul>
+      </section>
+
+      <footer className={styles.footer}>
+        Created with ❤️ by{" "}
+        <a
+          href="https://github.com/0x414854"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          0x414854 (Arthur)
+        </a>
+      </footer>
+    </main>
+  );
+}
