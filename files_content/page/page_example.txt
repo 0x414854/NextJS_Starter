@@ -17,7 +17,7 @@ export default function Home() {
 
       <div className={styles.buttonsContainer}>
         <a
-          href="https://github.com/0x414854/ton-repo/tree/python"
+          href="https://github.com/0x414854/NextJS_Starter/blob/main/main.py"
           target="_blank"
           rel="noopener noreferrer"
           className={`${styles.button} ${styles.pythonButton}`}
@@ -25,7 +25,7 @@ export default function Home() {
           🐍 See Python version
         </a>
         <a
-          href="https://github.com/0x414854/ton-repo"
+          href="https://github.com/0x414854/NextJS_Starter"
           target="_blank"
           rel="noopener noreferrer"
           className={`${styles.button} ${styles.githubButton}`}
@@ -33,7 +33,7 @@ export default function Home() {
           ⭐ View project on GitHub
         </a>
         <a
-          href="https://github.com/0x414854/ton-repo/tree/node"
+          href="https://github.com/0x414854/NextJS_Starter/blob/main/main.js"
           target="_blank"
           rel="noopener noreferrer"
           className={`${styles.button} ${styles.nodeButton}`}
