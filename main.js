@@ -9,15 +9,12 @@ import { fileURLToPath } from "url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// === Utils (log colors) ===
 const log = {
   green: (msg) => console.log(`\x1b[32m${msg}\x1b[0m`),
   red: (msg) => console.log(`\x1b[31m${msg}\x1b[0m`),
   yellow: (msg) => console.log(`\x1b[33m${msg}\x1b[0m`),
   grey: (msg) => console.log(`\x1b[90m${msg}\x1b[0m`),
 };
-
-// === Functions ===
 
 function runNextjsProject(projectName) {
   execSync(`npx create-next-app@latest ${projectName}`, { stdio: "inherit" });
@@ -106,7 +103,6 @@ function setupI18n(appDir, rootDir, filesContentI18nDir) {
   fs.mkdirSync(localeDir, { recursive: true });
   console.log("🌍 Dossier app/[locale] créé");
 
-  // Déplacer fichiers
   ["page.js", "layout.js", "globals.css"].forEach((f) => {
     const oldPath = path.join(appDir, f);
     if (fs.existsSync(oldPath)) {
@@ -136,7 +132,6 @@ function setupI18n(appDir, rootDir, filesContentI18nDir) {
         ? defaultLang
         : languages[0];
 
-      // Messages/
       const messagesDir = path.join(rootDir, "messages");
       fs.mkdirSync(messagesDir, { recursive: true });
       languages.forEach((lang) => {
@@ -144,7 +139,6 @@ function setupI18n(appDir, rootDir, filesContentI18nDir) {
         console.log(`📄 messages/${lang}.json créé`);
       });
 
-      // i18n/
       const i18nDir = path.join(rootDir, "i18n");
       fs.mkdirSync(i18nDir, { recursive: true });
 
@@ -180,7 +174,6 @@ export const routing = defineRouting({
     });
 }
 
-// === MAIN ===
 async function main() {
   const answers = await inquirer.prompt([
     {
@@ -205,7 +198,6 @@ async function main() {
 
   const { projectName, useI18n, addExamplePage } = answers;
 
-  // Créer projet
   runNextjsProject(projectName);
 
   const rootDir = path.resolve(projectName);
@@ -216,18 +208,15 @@ async function main() {
 
   cleanAppAndPublic(appDir, publicDir);
 
-  // Créer API et DATA
   fs.mkdirSync(path.join(rootDir, "api"), { recursive: true });
   fs.mkdirSync(path.join(rootDir, "data", "products"), { recursive: true });
   console.log("📁 Dossiers api/ et data/products créés");
 
-  // Styles
   const stylesDir = path.join(rootDir, "styles");
   ["header", "footer", "content", "page"].forEach((sub) =>
     fs.mkdirSync(path.join(stylesDir, sub), { recursive: true })
   );
 
-  // Components
   const compDir = path.join(appDir, "components");
   ["header", "footer", "content", "mail"].forEach((sub) =>
     fs.mkdirSync(path.join(compDir, sub), { recursive: true })
@@ -243,13 +232,11 @@ async function main() {
     mainDir = localeDir;
   }
 
-  // Fichiers à vider
   clearFiles([
     path.join(stylesDir, "page", "page.module.css"),
     path.join(mainDir, "globals.css"),
   ]);
 
-  // Mapping fichiers
   let fileMapping = {};
   const layoutFile = useI18n ? "layout_i18n.txt" : "layout.txt";
   fileMapping[path.join(mainDir, "layout.js")] = path.join(
