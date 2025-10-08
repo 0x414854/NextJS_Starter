@@ -5,13 +5,13 @@ from shadePy import Colors
 
 # Creer dossier API => api
 # Creer le dossier DATA => data (products)
+# repondre au question automatiquement (creation projet nextjs)
+# Ajouter framer-motion
 
 GREEN, RED, BRIGHT_GREY, YELLOW, RESET = (
     Colors.GREEN, Colors.RED, Colors.BRIGHTGREY,
     Colors.YELLOW, Colors.RESET
 )
-
-# === Fonctions Utilitaires ===
 
 def run_nextjs_project(project_name, target_dir):
     """Crée un projet Next.js avec npx"""
@@ -42,6 +42,14 @@ def clean_app_and_public(app_dir, public_dir):
         os.makedirs(os.path.join(public_dir, d), exist_ok=True)
         print(f"📁 Dossier public/{d} créé")
 
+def setup_root_folders(root_dir):
+    """Crée les dossiers racine supplémentaires : api, lib"""
+    folders = ["api", "lib"]
+    for folder in folders:
+        folder_path = os.path.join(root_dir, folder)
+        os.makedirs(folder_path, exist_ok=True)
+        print(f"📁 Dossier {folder}/ créé à la racine")
+
 
 def setup_i18n(app_dir, root_dir, files_content_i18n_dir):
     """Configure i18n : [locale], messages, fichiers i18n"""
@@ -49,14 +57,12 @@ def setup_i18n(app_dir, root_dir, files_content_i18n_dir):
     os.makedirs(locale_dir, exist_ok=True)
     print("🌍 Dossier app/[locale] créé")
 
-    # Déplacer les fichiers existants dans [locale]
     for f in ["page.js", "layout.js", "globals.css"]:
         old_path = os.path.join(app_dir, f)
         if os.path.exists(old_path):
             shutil.move(old_path, os.path.join(locale_dir, f))
             print(f"📦 {f} déplacé dans app/[locale]/")
 
-    # Config langues
     langs_input = input("🌐 Entrez les langues (ex: fr,en,it) : ")
     languages = [l.strip() for l in langs_input.split(",") if l.strip()]
     if not languages:
@@ -65,7 +71,6 @@ def setup_i18n(app_dir, root_dir, files_content_i18n_dir):
     default_input = input(f"Langue par défaut (ex: {languages[0]}) : ").strip()
     default_locale = default_input if default_input in languages else languages[0]
 
-    # Messages/
     messages_dir = os.path.join(root_dir, "messages")
     os.makedirs(messages_dir, exist_ok=True)
     for lang in languages:
@@ -73,7 +78,6 @@ def setup_i18n(app_dir, root_dir, files_content_i18n_dir):
             f.write("{}")
         print(f"📄 messages/{lang}.json créé")
 
-    # i18n/
     i18n_dir = os.path.join(root_dir, "i18n")
     os.makedirs(i18n_dir, exist_ok=True)
 
@@ -134,7 +138,6 @@ def add_favicon(public_dir, file_content_dir):
     else:
         print("⚠️ favicon.ico introuvable dans file_content_dir")
 
-# === Fonctions de gestion des fichiers ===
 
 def clear_files(files):
     """Vide le contenu des fichiers listés"""
@@ -182,17 +185,14 @@ def install_packages(project_dir, packages):
         print(f"❌ Erreur lors de l'installation des packages : {e}")
 
 
-# === MAIN SCRIPT ===
 
 def main():
     project_name = input("Nom du projet Next.js ? (default: test) ") or "test"
     use_i18n = input("Utiliser i18n (multi-language) ? (y/n) ") or "n"
     add_example_page = input("Ajouter une page d'exemple pour démarrer ? (y/n) ") or "y"
 
-    # Créer projet
     subprocess.run(["npx", "create-next-app@latest", project_name], check=True)
 
-    # Dossiers
     script_dir = os.path.dirname(os.path.abspath(__file__))
     root_dir = os.path.abspath(project_name)
     app_dir = os.path.join(root_dir, "app")
@@ -200,8 +200,8 @@ def main():
     file_content_dir = os.path.join(script_dir, "files_content")
     files_content_i18n_dir = os.path.join(file_content_dir, "i18n")
 
-    # Étapes
     clean_app_and_public(app_dir, public_dir)
+    setup_root_folders(root_dir)
 
     locale_dir, languages, default_locale = None, [], "fr"
     if use_i18n.lower() == "y":
@@ -210,19 +210,17 @@ def main():
     styles_dir = setup_styles(root_dir, app_dir)
     setup_components(app_dir)
 
-    # Fichiers à vider
     main_dir = locale_dir if use_i18n.lower() == "y" else app_dir
     files_to_clear = [
         os.path.join(styles_dir, "page", "page.module.css"),
         os.path.join(main_dir, "globals.css"),
-        # os.path.join(main_dir, "layout.js")
+        
     ]
+
     clear_files(files_to_clear)
 
-    # Écriture des fichiers selon choix
     file_mapping = {}
 
-    # Toujours écrire layout.js
     layout_file = "layout_i18n.txt" if use_i18n.lower() == "y" else "layout.txt"
     file_mapping = {
         os.path.join(main_dir, "layout.js"): os.path.join(file_content_dir, "layout", layout_file)
@@ -241,25 +239,21 @@ def main():
             os.path.join(styles_dir, "page", "page.module.css"): os.path.join(file_content_dir, "css", "page_css.txt"),
         })
 
-
-
     write_files(file_mapping)
 
-
-    # i18n files et config
     if use_i18n.lower() == "y":
         setup_next_config(root_dir, file_content_dir)
         setup_middleware(root_dir, files_content_i18n_dir)
 
     add_favicon(public_dir, file_content_dir)
 
-    # Packages
     extra_packages = [
         "next-intl",
         "resend",
         "@react-email/render",
         "@vercel/analytics",
-        "@vercel/speed-insights"
+        "@vercel/speed-insights",
+        "framer-motion"
     ]
     install_packages(root_dir, extra_packages)
 

@@ -295,6 +295,7 @@ async function main() {
     "@react-email/render",
     "@vercel/analytics",
     "@vercel/speed-insights",
+    "framer-motion",
   ]);
 
   log.green(`\n✅ Projet Next.js prêt dans ${rootDir}`);
